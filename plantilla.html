@@ -12,9 +12,10 @@
   --izq: 44ch; --fila: 20px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 12px/1.6 Menlo, "SF Mono", iconos, monospace; }
+/* la letra y el aire, los de telar (los tokens que le pasa al lienzo); sin telar, los de siempre */
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: var(--peso, normal) var(--tam, 12px)/var(--alto, 1.6) var(--letra, Menlo, "SF Mono", monospace); }
 body { display: flex; flex-direction: column; }
-header { display: flex; flex-wrap: wrap; gap: 0 2ch; align-items: baseline; padding: 4px 1ch; border-bottom: 1px solid var(--linea); }
+header { display: flex; flex-wrap: wrap; gap: 0 2ch; align-items: baseline; padding: var(--e-1, 4px) var(--pantalla-margen, 1ch); border-bottom: 1px solid var(--linea); }
 header a { color: var(--dim); cursor: pointer; text-decoration: none; }
 header a:hover { color: var(--fg); }
 header a.si { color: var(--azul); }
@@ -56,7 +57,7 @@ header .grupo { display: flex; gap: 0 1.2ch; }
 .mueve { cursor: grab; touch-action: none; } .mueve.arrastrando { cursor: grabbing; opacity: .8; outline: 1px dashed var(--fg); }
 .barra.mueve::before, .barra.mueve.fin::after { content: ''; position: absolute; top: 0; bottom: 0; width: 5px; cursor: ew-resize; }
 .barra.mueve.ini::before { left: -2px; } .barra.mueve.fin::after { right: -2px; }
-#aviso { position: fixed; right: 2ch; bottom: 2lh; z-index: 11; padding: 0 1ch; background: #11111b; border: 1px solid #585b70; }
+#aviso { position: fixed; right: 2ch; bottom: 2lh; z-index: 11; padding: 0 1ch; background: var(--bg-barra, #11111b); border: 1px solid var(--linea, #585b70); }
 #aviso a { color: var(--azul); cursor: pointer; margin-left: 2ch; } #aviso.falla { border-color: var(--rojo); color: var(--rojo); }
 .proy .barra { opacity: .55; }
 .act .barra.hecho { background: color-mix(in srgb, var(--verde) 35%, transparent); }
@@ -79,7 +80,7 @@ header .grupo { display: flex; gap: 0 1.2ch; }
 #globo::before, #globo::after { content: ''; position: absolute; background: var(--sombra); }
 #globo::before { top: .5lh; bottom: calc(-.5lh - 1px); right: calc(-1ch - 1px); width: 1ch; }
 #globo::after { left: 1ch; right: -1px; bottom: calc(-.5lh - 1px); height: .5lh; }
-#avisos { padding: 4px 1ch; color: var(--dim); border-top: 1px solid var(--linea); max-height: 6lh; overflow: auto; }
+#avisos { padding: 4px var(--pantalla-margen, 1ch); color: var(--dim); border-top: 1px solid var(--linea); max-height: 6lh; overflow: auto; }
 </style></head><body>
 <header>
   <span class="grupo"><a class="i" data-zoom="dia" title="zoom: un día por columna">&#xf00f6;</a><a class="i" data-zoom="semana" title="zoom: semanas">&#xf0a33;</a><a class="i" data-zoom="mes" title="zoom: meses">&#xf0e17;</a></span>
