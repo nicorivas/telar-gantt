@@ -100,7 +100,10 @@ def main(argv: list[str]) -> int:
     print(json.dumps({
         "titulo": "Gantt",
         "subtitulo": f"{len(d['proyectos'])} proyectos · {con} con actividades · {sum(len(p['tareas']) for p in d['proyectos'])} tareas",
-        "bloques": [{"lienzo": {"archivo": str(destino), "alto": "lleno", "memoria": str(_estado_dir() / "memoria.json")}}],
+        # `componentes`: las pestañas, el buscador y los filtros de telar (window.lienzo.componentes); un telar que no los
+        # tiene ignora el campo, y la página dibuja su cabecera de antes
+        "bloques": [{"lienzo": {"archivo": str(destino), "alto": "lleno", "memoria": str(_estado_dir() / "memoria.json"),
+                                "componentes": True}}],
     }, ensure_ascii=False))
     return 0
 

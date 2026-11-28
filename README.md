@@ -23,7 +23,23 @@ Necesita telar 0.8.1 (`telar fechas`, subpestañas, `window.lienzo.pedir`); el m
 | Adentro, al abrirla | sus `actividad` (barras), `sesion`, `entrega` y `evento` (un día), con su estado y su responsable |
 | Abajo | los proyectos activos sin ninguna fecha, las filas que no se entendieron y las fuentes caídas |
 
-Zoom de día, semana o mes, filtro por texto y por área, abrir y plegar todo, ir a hoy. Recuerda lo elegido.
+Zoom de día, semana o mes, filtro por texto, por tipo y por área, abrir y plegar todo, ir a hoy. Recuerda lo elegido.
+
+## La cabecera
+
+Con los componentes de telar (`"componentes": true` en el lienzo: `docs/modulos.md` de telar, «Las pestañas y los
+filtros de telar»), dos filas como las de productos y proyectos:
+
+- **el zoom como pestañas** (día, semana, mes) y, al otro extremo, ir a hoy, abrir todos, plegar todos y la leyenda;
+- **el buscador**, con lo que se ve de cuántos y, a la derecha, los filtros: el tipo y el área, plegados en su menú
+  (el área que rige, en su color), y «con cronograma».
+
+En el teléfono, las dos filas del alto táctil, el buscador es su lupa y los filtros van en su renglón; la columna de
+los nombres se angosta y la leyenda no se muestra. Un telar sin los componentes dibuja la cabecera de antes, en una
+fila que se parte.
+
+Cada fila mide lo que una fila de telar (`--item-alto`), nunca menos de 20px: en el escritorio compacto, lo de siempre;
+en el teléfono, el blanco táctil, con el nombre y las barras al medio.
 
 ## Mover
 
@@ -47,6 +63,7 @@ Clic derecho sobre un proyecto (su nombre, su barra o una de sus actividades) ab
 | `modulo.toml` | el manifiesto: una subpestaña de «proyectos» (`[pestana] dentro`), y lo que pide |
 | `bin/gantt.py` | junta `telar fechas` y `telar proyectos`, genera `~/.local/state/telar-gantt/gantt.html` y lo devuelve como lienzo; `datos` imprime lo que va a dibujar. Solo biblioteca estándar |
 | `plantilla.html` | el Gantt: HTML, CSS y JS en línea (el lienzo no tiene red), con sus íconos de Nerd Fonts en una letra recortada |
+| `pruebas/plantilla.mjs` | la página con datos inventados, en happy-dom, con y sin los componentes de telar y en el teléfono: `node pruebas/plantilla.mjs` (happy-dom y los componentes salen de una copia de telar, `TELAR_PAGINA`) |
 | `bin/iconos.py` | recorta Symbols Nerd Font Mono a los íconos que usa la plantilla (unos 2 KB) y los escribe adentro: `uv run --with fonttools --with brotli python3 bin/iconos.py` |
 
 Los íconos son de [Nerd Fonts](https://www.nerdfonts.com) (MIT): Codicons (CC BY 4.0), Material Design Icons
