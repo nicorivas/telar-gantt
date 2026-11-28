@@ -9,27 +9,55 @@
 :root {
   --bg: #1e1e2e; --bg2: #181825; --fg: #cdd6f4; --dim: #6c7086; --linea: #313244; --sel: rgb(128 128 128 / 18%);
   --azul: #89b4fa; --violeta: #cba6f7; --verde: #a6e3a1; --amarillo: #f9e2af; --cian: #94e2d5; --rojo: #f38ba8; --naranjo: #fab387;
-  --izq: 44ch; --fila: 20px;
+  --izq: 44ch;
 }
 * { box-sizing: border-box; }
 /* la letra y el aire, los de telar (los tokens que le pasa al lienzo); sin telar, los de siempre */
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: var(--peso, normal) var(--tam, 12px)/var(--alto, 1.6) var(--letra, Menlo, "SF Mono", monospace); }
-body { display: flex; flex-direction: column; }
-header { display: flex; flex-wrap: wrap; gap: 0 2ch; align-items: baseline; padding: var(--e-1, 4px) var(--pantalla-margen, 1ch); border-bottom: 1px solid var(--linea); }
-header a { color: var(--dim); cursor: pointer; text-decoration: none; }
-header a:hover { color: var(--fg); }
-header a.si { color: var(--azul); }
-header input { width: 34ch; padding: 0 1ch; border: 0; border-bottom: 1px solid var(--linea); background: transparent; color: var(--fg); font: inherit; outline: none; }
-header input:focus { border-bottom-color: var(--azul); }
-header .dim { color: var(--dim); }
-.i { font-family: iconos; font-style: normal; font-weight: normal; }
-header .i { font-size: 14px; }
-header .grupo { display: flex; gap: 0 1.2ch; }
+body { display: flex; flex-direction: column;
+  /* el alto de una fila: el de una fila de lista de telar (--item-alto, con la densidad que se ve; en el teléfono, el
+     blanco táctil), nunca menos de los 20px de siempre. Lo que crece sobre esos 20px se reparte arriba y abajo de lo
+     que va adentro (--fila-pad): el nombre y las barras quedan donde estaban, al medio */
+  --fila: max(20px, calc(var(--item-alto, var(--alto, 1.6)) * 1em));
+  --fila-pad: calc((var(--fila) - 20px) / 2);
+  /* una celda de ícono, del alto de una fila de telar (en el teléfono, un dedo) */
+  --celda: calc(var(--item-alto, var(--alto, 1.6)) * 1em); }
+/* en el teléfono, la columna de los nombres deja lugar al tiempo */
+.angosto body { --izq: 20ch; }
+/* sin los componentes de telar (un telar viejo): la cabecera de antes, en una fila que se parte */
+header:not(.filas) { display: flex; flex-wrap: wrap; gap: 0 2ch; align-items: baseline; padding: var(--e-1, 4px) var(--pantalla-margen, 1ch); border-bottom: 1px solid var(--linea); }
+header:not(.filas) a { color: var(--dim); cursor: pointer; text-decoration: none; }
+header:not(.filas) a:hover { color: var(--fg); }
+header:not(.filas) a.si { color: var(--azul); }
+header:not(.filas) input { width: 34ch; padding: 0 1ch; border: 0; border-bottom: 1px solid var(--linea); background: transparent; color: var(--fg); font: inherit; outline: none; }
+header:not(.filas) input:focus { border-bottom-color: var(--azul); }
+header:not(.filas) .dim { color: var(--dim); }
+.i { font-family: iconos, telar-iconos; font-style: normal; font-weight: normal; }
+header:not(.filas) .i { font-size: 14px; }
+header:not(.filas) .grupo { display: flex; gap: 0 1.2ch; }
 /* las áreas, con texto y en su color: la elegida, con fondo */
+/* con los componentes de telar: el zoom como pestañas (con hoy, abrir y plegar todos, y la leyenda, al otro extremo) y el
+   buscador con los filtros a la derecha: el tipo y el área, plegados, y «con cronograma». Cada una del alto de una barra
+   de telar, con su línea abajo de borde a borde (la ponen ellos) */
+header.filas { flex: none; }
+header.filas .buscador-barra { height: auto; min-height: var(--pantalla-barra-alto); flex-wrap: wrap; }
+header.filas .buscador { flex: 1 0 24ch; }
+header.filas .buscador-herramientas { margin-inline-start: auto; }
+header.filas .pestanas-fin { display: inline-flex; align-items: center; }
+header.filas .pestanas-fin .acc { display: inline-block; inline-size: var(--celda); text-align: center; color: var(--dim); cursor: pointer; }
+header.filas .pestanas-fin .acc:hover { color: var(--fg); }
+header.filas .pestanas-fin .acc + .acc { margin-inline-start: 1ch; }
+header.filas .pestanas-fin .leyenda { color: var(--dim); margin-inline: 1ch var(--pantalla-margen, 1ch); }
+/* en el teléfono, los íconos pegados (cada uno ya es un blanco táctil) y sin la leyenda (sin mouse no hay globo) */
+.angosto header.filas .pestanas-fin .acc + .acc { margin-inline-start: 0; }
+.angosto header.filas .pestanas-fin .leyenda { display: none; }
+.angosto header.filas .buscador-herramientas { flex-wrap: nowrap; justify-content: flex-start; }
+/* y la barra, del alto de las de telar: un ícono de su letra no la estira */
+.angosto header.filas .buscador-barra { height: var(--pantalla-barra-alto); }
 #areas a, #tipos a { padding: 0 .5ch; } #areas a.si { color: var(--bg); background: var(--c, var(--fg)); }
 #tipos a.si { color: var(--bg); background: var(--fg); }
 /* con «todos los tipos», cada tipo es un grupo con su título */
-.grupo-tipo { position: sticky; left: 0; padding: 6px 1ch 0; color: var(--fg); font-weight: bold; border-top: 1px solid var(--linea); }
+.grupo-tipo { position: sticky; left: 0; padding: calc(6px + var(--fila-pad)) 1ch var(--fila-pad); color: var(--fg); font-weight: bold; border-top: 1px solid var(--linea); }
 .grupo-tipo span { color: var(--dim); font-weight: normal; }
 .leyenda .i { margin-left: 1.5ch; }
 .act .etq .i { margin-right: .6ch; }
@@ -38,21 +66,23 @@ header .grupo { display: flex; gap: 0 1.2ch; }
 #cuerpo { flex: 1; overflow: auto; position: relative; }
 #rejilla { position: relative; min-width: 100%; }
 .cab { position: sticky; top: 0; z-index: 3; display: flex; background: var(--bg2); border-bottom: 1px solid var(--linea); }
-.cab .esquina { position: sticky; left: 0; z-index: 4; flex: none; width: var(--izq); background: var(--bg2); border-right: 1px solid var(--linea); padding: 0 1ch; color: var(--dim); }
+.cab .esquina { position: sticky; left: 0; z-index: 4; flex: none; width: var(--izq); background: var(--bg2); border-right: 1px solid var(--linea); padding: 0 1ch; color: var(--dim);
+  white-space: nowrap; overflow: hidden; }
 .escala { position: relative; flex: none; height: 34px; }
 .escala .m { position: absolute; top: 0; height: 17px; padding-left: 4px; border-left: 1px solid var(--linea); color: var(--fg); white-space: nowrap; overflow: hidden; }
 .escala .s { position: absolute; top: 17px; height: 17px; padding-left: 3px; border-left: 1px solid var(--linea); color: var(--dim); white-space: nowrap; overflow: hidden; }
 .fila { display: flex; height: var(--fila); }
 .fila:hover { background: var(--sel); }
-.etq { position: sticky; left: 0; z-index: 2; flex: none; width: var(--izq); padding: 0 1ch; background: var(--bg); border-right: 1px solid var(--linea);
+.etq { position: sticky; left: 0; z-index: 2; flex: none; width: var(--izq); padding: var(--fila-pad) 1ch 0; background: var(--bg); border-right: 1px solid var(--linea);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fila:hover .etq { background: #24243a; }
 .proy .etq { cursor: pointer; }
 .proy .etq b { font-weight: normal; }
 .act .etq { color: var(--dim); padding-left: 3ch; }
+.angosto .act .etq { padding-left: 2ch; }
 .act .etq .q { color: var(--fg); }
 .linea { position: relative; flex: none; }
-.barra { position: absolute; top: 4px; height: 12px; min-width: 3px; }
+.barra { position: absolute; top: calc(4px + var(--fila-pad)); height: 12px; min-width: 3px; }
 /* lo que se puede mover (su fuente sabe escribirlo, `editable`): se arrastra; una barra, también por sus bordes */
 .mueve { cursor: grab; touch-action: none; } .mueve.arrastrando { cursor: grabbing; opacity: .8; outline: 1px dashed var(--fg); }
 .barra.mueve::before, .barra.mueve.fin::after { content: ''; position: absolute; top: 0; bottom: 0; width: 5px; cursor: ew-resize; }
@@ -109,6 +139,11 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const norm = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const fecha = (s) => Date.parse(s + 'T00:00:00');
 const L = window.lienzo || {};
+// los componentes de telar (sus pestañas, su buscador, sus filtros): sin ellos, la cabecera de antes
+const C = L.componentes && L.componentes.version >= 1 ? L.componentes : null;
+// en el teléfono (telar le pone `angosto` al lienzo)
+const ANGOSTO = document.documentElement.classList.contains('angosto');
+const ZOOM = [['dia', 'día', '\u{f00f6}', 'un día por columna'], ['semana', 'semana', '\u{f0a33}', 'una semana cada siete columnas'], ['mes', 'mes', '\u{f0e17}', 'meses']];
 const mem = Object.assign({ zoom: 'semana', abiertos: [], filtro: '', solo: false, area: '', tipo: '' }, L.memoria || {});
 const guardar = () => { try { L.guardar && L.guardar(mem); } catch (e) { /* sin memoria: solo esta vez */ } };
 const hoy = fecha(DATOS.hoy);
@@ -150,20 +185,72 @@ const lugarTipo = (t) => TIPOS.indexOf(t);
 if (mem.tipo !== '*' && !TIPOS.includes(mem.tipo)) mem.tipo = TIPOS[0] || '*';
 
 function pintarTipos() {
+  if (C) return;
   const cuenta = {};
   for (const p of DATOS.proyectos) cuenta[p.tipo] = (cuenta[p.tipo] || 0) + 1;
   document.getElementById('tipos').innerHTML = (TIPOS.length > 1 ? `<a data-tipo="*" class="${mem.tipo === '*' ? 'si' : ''}" title="todos los tipos, agrupados">todos</a>` : '')
     + TIPOS.map((t) => `<a data-tipo="${esc(t)}" class="${mem.tipo === t ? 'si' : ''}" title="${esc(`solo ${t}: ${cuenta[t]}`)}">${esc(t)} ${cuenta[t]}</a>`).join('');
 }
 
-function pintarAreas() {
+// las áreas que hay, en el orden de AREAS y después las otras, cada una con cuántos proyectos tiene
+function areasHay() {
   const cuenta = {};
   for (const p of DATOS.proyectos) cuenta[p.area || 'sin área'] = (cuenta[p.area || 'sin área'] || 0) + 1;
   const lugar = (a) => { const i = Object.keys(AREAS).indexOf(a); return i < 0 ? 99 : i; };
-  const orden = Object.keys(cuenta).sort((a, b) => lugar(a) - lugar(b) || a.localeCompare(b));
   if (mem.area && !cuenta[mem.area]) mem.area = '';
+  return { cuenta, orden: Object.keys(cuenta).sort((a, b) => lugar(a) - lugar(b) || a.localeCompare(b)) };
+}
+function pintarAreas() {
+  if (C) return;
+  const { cuenta, orden } = areasHay();
   document.getElementById('areas').innerHTML = `<a data-area="" class="${mem.area ? '' : 'si'}" title="todas las áreas">todas</a>`
     + orden.map((a) => `<a data-area="${esc(a)}" class="${mem.area === a ? 'si' : ''}" style="color:${mem.area === a ? 'var(--bg)' : AREAS[a] || 'var(--dim)'};--c:${AREAS[a] || 'var(--dim)'}" title="${esc(`solo ${a}: ${cuenta[a]} proyectos`)}">${esc(a)} ${cuenta[a]}</a>`).join('');
+}
+
+// ── la cabecera, con los componentes de telar: el zoom como pestañas (y al otro extremo, ir a hoy, abrir y plegar todos y
+// la leyenda) y, debajo, el buscador con los filtros: el tipo y el área, plegados en su menú, y «con cronograma». El
+// buscador se arma una vez (repintarlo le quitaría el foco a lo que se escribe); lo demás, cada vez
+const LEYENDA = document.querySelector('header .leyenda').outerHTML;
+function montarFilas() {
+  const h = document.querySelector('header');
+  h.className = 'filas';
+  h.innerHTML = '<div id="fila-zoom"></div>' + C.barraBuscar({ id: 'filtro', valor: mem.filtro, placeholder: 'proyecto, cliente, persona, área',
+    ayuda: 'buscar en el proyecto, el cliente, el área, el estado, el responsable, las actividades y las tareas', cuenta: { id: 'cuenta' },
+    herramientas: '<span id="filtros-g"></span>' });
+}
+function pintarFilas(ps) {
+  const acc = (accion, glifo, titulo) => `<a class="acc i" data-accion="${accion}" title="${titulo}">${glifo}</a>`;
+  document.getElementById('fila-zoom').innerHTML = C.pestanas({ nombre: 'zoom', accion: 'zoom', activa: mem.zoom,
+    pestanas: ZOOM.map(([valor, nombre, icono, ayuda]) => ({ valor, nombre, icono, ayuda: `zoom: ${ayuda}` })),
+    fin: acc('hoy', '\u{f01a4}', 'ir a hoy') + acc('abrir-todos', '\u{eb95}', 'abrir todos') + acc('plegar-todos', '\u{eac5}', 'plegar todos') + LEYENDA });
+  const porTipo = {};
+  for (const p of DATOS.proyectos) porTipo[p.tipo] = (porTipo[p.tipo] || 0) + 1;
+  const { cuenta, orden } = areasHay();
+  const grupos = [];
+  if (TIPOS.length > 1) grupos.push({ clave: 'tipo', nombre: 'tipo', plegado: true, activa: mem.tipo === '*' ? 'todos' : mem.tipo, siempre: TIPOS[0],
+    opciones: [...TIPOS.map((t) => ({ clave: t, nombre: t, cuenta: porTipo[t], ayuda: `solo ${t}` })),
+      { clave: 'todos', nombre: 'todos', cuenta: DATOS.proyectos.length, ayuda: 'todos los tipos, agrupados' }] });
+  grupos.push({ clave: 'area', nombre: 'área', plegado: true, activa: mem.area || 'todas', siempre: 'todas',
+    opciones: [{ clave: 'todas', nombre: 'todas', ayuda: 'todas las áreas' }, ...orden.map((a) => ({ clave: a, nombre: a, cuenta: cuenta[a], ayuda: `solo ${a}` }))] });
+  grupos.push({ clave: 'ver', nombre: 'ver', activa: '', activas: mem.solo ? ['solo'] : [],
+    opciones: [{ clave: 'solo', nombre: 'con cronograma', icono: '\u{f066c}', cuenta: DATOS.proyectos.filter((p) => p.actividades.length).length,
+      ayuda: 'solo los que tienen cronograma (actividades)' }] });
+  const f = document.getElementById('filtros-g');
+  f.innerHTML = C.filtros({ accion: 'filtro', grupos });
+  // el área que rige, en su color (el de sus barras)
+  const si = mem.area && [...f.querySelectorAll('.filtros-op.si')].find((b) => b.dataset.id === `area:${mem.area}`);
+  const a = si && si.querySelector('.filtros-op-nombre');
+  if (a && AREAS[mem.area]) a.style.color = AREAS[mem.area];
+  document.getElementById('cuenta').textContent = `${ps.length} de ${DATOS.proyectos.length}`;
+}
+function elegirFiltro(id) {
+  const [grupo, ...resto] = id.split(':');
+  const clave = resto.join(':');
+  // el que rige, otra vez: vuelve al de siempre (el primero)
+  if (grupo === 'tipo') mem.tipo = clave === (mem.tipo === '*' ? 'todos' : mem.tipo) ? TIPOS[0] || '*' : clave === 'todos' ? '*' : clave;
+  if (grupo === 'area') mem.area = clave === 'todas' || clave === mem.area ? '' : clave;
+  if (grupo === 'ver') mem.solo = !mem.solo;
+  guardar(); pintar();
 }
 
 // lo que se puede mover: `editable` de cada fecha (lo pone telar), y una página que sabe pedir (`window.lienzo.pedir`)
@@ -178,8 +265,10 @@ let ultimoX = { desde: 0, px: 1 };
 function pintar() {
   pintarAreas();
   pintarTipos();
-  for (const a of document.querySelectorAll('[data-zoom]')) a.classList.toggle('si', a.dataset.zoom === mem.zoom);
-  document.getElementById('solo').classList.toggle('si', mem.solo);
+  if (!C) {
+    for (const a of document.querySelectorAll('[data-zoom]')) a.classList.toggle('si', a.dataset.zoom === mem.zoom);
+    document.getElementById('solo').classList.toggle('si', mem.solo);
+  }
   const ps = visibles();
   const [desde, hasta] = rango(ps);
   const px = PX[mem.zoom], ancho = Math.ceil((hasta - desde) / DIA * px);
@@ -201,7 +290,9 @@ function pintar() {
       esc2.push(`<div class="s" style="left:${(t - desde) / DIA * px}px;width:${paso * px}px">${txt}</div>`);
     }
   }
-  h.push(`<div class="cab"><div class="esquina" title="proyectos que se ven"><span class="i">\u{eaac}</span> ${ps.length}</div><div class="escala" style="width:${ancho}px">${esc1.join('')}${esc2.join('')}</div></div>`);
+  const nAct = ps.reduce((n, p) => n + p.actividades.length, 0);
+  h.push(`<div class="cab"><div class="esquina" title="proyectos que se ven${C ? ', y sus actividades, sesiones y entregas' : ''}"><span class="i">\u{eaac}</span> ${ps.length}`
+    + `${C ? `  <span class="i">\u{eb84}</span> ${nAct}` : ''}</div><div class="escala" style="width:${ancho}px">${esc1.join('')}${esc2.join('')}</div></div>`);
   // los fines de semana, con zoom de día
   const fondo = [];
   if (mem.zoom === 'dia') for (let t = desde; t < hasta; t += DIA) { const g = new Date(t).getDay(); if (g === 6) fondo.push(`<div class="finde" style="left:calc(var(--izq) + ${(t - desde) / DIA * px}px);width:${2 * px}px"></div>`); }
@@ -246,7 +337,8 @@ function pintar() {
   const rejilla = document.getElementById('rejilla');
   rejilla.innerHTML = h.join('') + fondo.join('') + `<div class="hoy" style="left:calc(var(--izq) + ${(hoy - desde) / DIA * px + px / 2}px)" title="hoy ${DATOS.hoy}"></div>`;
   rejilla.style.width = `calc(var(--izq) + ${ancho}px)`;
-  document.getElementById('cuenta').innerHTML = `<span title="proyectos: los que se ven, de todos"><span class="i">\u{eaac}</span> ${ps.length}/${DATOS.proyectos.length}</span>`
+  if (C) pintarFilas(ps);
+  else document.getElementById('cuenta').innerHTML = `<span title="proyectos: los que se ven, de todos"><span class="i">\u{eaac}</span> ${ps.length}/${DATOS.proyectos.length}</span>`
     + `  <span title="actividades, sesiones y entregas"><span class="i">\u{eb84}</span> ${ps.reduce((n, p) => n + p.actividades.length, 0)}</span>`;
   return (hoy - desde) / DIA * px;
 }
@@ -257,7 +349,17 @@ function irHoy(xHoy) {
 }
 
 document.querySelector('header').addEventListener('click', (e) => {
-  const a = e.target.closest('a');
+  const acc = C && e.target.closest('[data-accion]');
+  if (acc) {
+    const que = acc.dataset.accion;
+    if (que === 'zoom' && acc.dataset.valor) { if (acc.dataset.valor !== mem.zoom) { mem.zoom = acc.dataset.valor; guardar(); irHoy(pintar()); } }
+    else if (que === 'filtro' && acc.dataset.id) elegirFiltro(acc.dataset.id);
+    else if (que === 'hoy') irHoy(pintar());
+    else if (que === 'abrir-todos') { mem.abiertos = visibles().filter((p) => p.actividades.length).map((p) => p.ruta); guardar(); pintar(); }
+    else if (que === 'plegar-todos') { mem.abiertos = []; guardar(); pintar(); }
+    return;
+  }
+  const a = !C && e.target.closest('a');
   if (!a) return;
   if (a.dataset.area !== undefined) { mem.area = a.dataset.area; guardar(); pintar(); }
   else if (a.dataset.tipo !== undefined) { mem.tipo = a.dataset.tipo; guardar(); pintar(); }
@@ -274,6 +376,7 @@ document.getElementById('rejilla').addEventListener('click', (e) => {
   if (i >= 0) mem.abiertos.splice(i, 1); else mem.abiertos.push(s);
   guardar(); pintar();
 });
+if (C) montarFilas();
 const filtro = document.getElementById('filtro');
 filtro.value = mem.filtro;
 filtro.addEventListener('input', () => { mem.filtro = filtro.value; guardar(); pintar(); });
