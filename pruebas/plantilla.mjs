@@ -2,19 +2,22 @@
 // ellos, el zoom como pestañas (con hoy, abrir y plegar todos al otro extremo) y el buscador con los filtros: el tipo y el
 // área plegados y «con cronograma»; sin ellos, la cabecera de antes. Con un `window.lienzo` de mentira.
 //
-//   TELAR_PAGINA=~/Life/nico/proyectos/telar/pagina node pruebas/plantilla.mjs
+//   TELAR_PAGINA=<telar>/pagina node pruebas/plantilla.mjs
 //
 // happy-dom y los componentes (src/telar/web/lienzo-componentes.js) salen de esa copia de telar: este módulo no tiene
 // node_modules propios.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
-const pagina = process.env.TELAR_PAGINA || path.join(homedir(), 'Life', 'nico', 'proyectos', 'telar', 'pagina');
+const pagina = process.env.TELAR_PAGINA;
+if (!pagina) {
+  console.error('falta TELAR_PAGINA: la carpeta pagina/ de una copia de telar, con sus node_modules');
+  process.exit(2);
+}
 const { Window } = createRequire(path.join(pagina, 'package.json'))('happy-dom');
 const kitJs = path.join(pagina, '..', 'src', 'telar', 'web', 'lienzo-componentes.js');
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));

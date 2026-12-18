@@ -10,7 +10,8 @@ telar modulos instalar gantt                 # del catálogo
 telar modulos instalar --enlazar ./telar-gantt   # o desde aquí, para desarrollarlo
 ```
 
-Necesita telar 0.8.1 (`telar fechas`, subpestañas, `window.lienzo.pedir`); el menú con clic derecho, 0.8.3.
+Necesita un telar que lea `[vistas]` (el que sale después de 0.18.0); con uno anterior, la versión v0.1.0 de este
+módulo, que pide telar 0.8.1 (`telar fechas`, subpestañas, `window.lienzo.pedir`) y 0.8.3 para el menú con clic derecho.
 
 ## Qué dibuja
 
@@ -60,10 +61,10 @@ Clic derecho sobre un proyecto (su nombre, su barra o una de sus actividades) ab
 
 | Archivo | Qué es |
 |---|---|
-| `modulo.toml` | el manifiesto: una subpestaña de «proyectos» (`[pestana] dentro`), y lo que pide |
+| `modulo.toml` | el manifiesto: una subpestaña de «proyectos» (`[vistas.pestana]` con `dentro`), y lo que pide |
 | `bin/gantt.py` | junta `telar fechas` y `telar proyectos`, genera `~/.local/state/telar-gantt/gantt.html` y lo devuelve como lienzo; `datos` imprime lo que va a dibujar. Solo biblioteca estándar |
 | `plantilla.html` | el Gantt: HTML, CSS y JS en línea (el lienzo no tiene red), con sus íconos de Nerd Fonts en una letra recortada |
-| `pruebas/plantilla.mjs` | la página con datos inventados, en happy-dom, con y sin los componentes de telar y en el teléfono: `node pruebas/plantilla.mjs` (happy-dom y los componentes salen de una copia de telar, `TELAR_PAGINA`) |
+| `pruebas/plantilla.mjs` | la página con datos inventados, en happy-dom, con y sin los componentes de telar y en el teléfono: `TELAR_PAGINA=<telar>/pagina node pruebas/plantilla.mjs` (happy-dom y los componentes salen de esa copia de telar) |
 | `bin/iconos.py` | recorta Symbols Nerd Font Mono a los íconos que usa la plantilla (unos 2 KB) y los escribe adentro: `uv run --with fonttools --with brotli python3 bin/iconos.py` |
 
 Los íconos son de [Nerd Fonts](https://www.nerdfonts.com) (MIT): Codicons (CC BY 4.0), Material Design Icons

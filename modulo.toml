@@ -1,8 +1,9 @@
 nombre = "gantt"
 descripcion = "Los proyectos en el tiempo: la barra de cada uno, sus actividades, hitos y sesiones, y tus tareas, con lo que diga telar fechas."
 
-# una subpestaña de «proyectos» en el dashboard (necesita telar 0.8.1: telar fechas, window.lienzo.pedir)
-[pestana]
+# una subpestaña de «proyectos» en el dashboard (necesita un telar que lea [vistas]: el que sale después de 0.18.0)
+[vistas.pestana]
+aparece = "pestana"
 nombre = "gantt"
 comando = ["bin/gantt.py", "pagina"]
 dentro = "proyectos"
